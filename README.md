@@ -17,18 +17,19 @@ clean, summarize, and transform game data, then present the findings in a one-pa
 | File | Owner | Purpose |
 | --- | --- | --- |
 | `BUS392SteamClean.ipynb` | Josh | Downloads the raw data, checks data quality, cleans it, and saves `steam_clean.csv` |
-| `steam_clean.csv` | Josh | The cleaned dataset that both analysis notebooks start from |
-| Q1/Q4 notebook | Josh | Popularity and correlation (to be added) |
-| Q2/Q3 notebook | Juan | Genres/categories and older vs. newer games (to be added) |
+| `steam_clean.csv` | Josh | The cleaned dataset (150,559 games, 15 columns) that both analysis notebooks load |
+| `BUS392_Q1_Q4.ipynb` | Josh | Q1 (popularity, free vs. paid, top 10 games) and Q4 (correlation between reviews, recommendations, playtime, and ownership) |
+| `BUS392_Q2_Q3.ipynb` | Juan | Q2 (genres, categories, and combinations) and Q3 (older vs. newer games) |
+| `Group Project for BUS 3392A v5.docx` | | Assignment instructions |
 | `charts/` | Both | Saved chart images for the report |
-| `report/one_pager.pdf` | Both | Final one-page summary |
+| `report/` | Both | Final one-page summary |
 
 ## Data
 - **Source:** `steam_games.csv` from the Steam Games dataset on Kaggle (link on Canvas).
 - **Version:** the dataset is updated daily, so we pinned **version 114** to make sure we both use identical data:
   `kagglehub.dataset_download("hubertsidorowicz/steam-games-dataset-daily-updates/versions/114")`
 - **Raw file:** about 1.1 GB, over GitHub's 100 MB limit, so it is **not** stored in this repo.
-- **Cleaned file:** `steam_clean.csv` (about 48 MB) **is** stored in this repo, on the `cleaned-data` branch.
+- **Cleaned file:** `steam_clean.csv` (about 48 MB) **is** stored in this repo, on `main` and on the `cleaned-data` branch.
 
 ### What the cleaning notebook does
 1. Loads the 12 variables the assignment requires (150,643 games).
@@ -51,13 +52,12 @@ for example `'"Action"' in genres_text`, so that `"Co-op"` doesn't also match `"
 Work on your own branch, open a pull request, have your teammate review the diff, then merge into `main`.
 
 ## How to run the analysis notebooks
-1. On GitHub, switch to the `cleaned-data` branch, open `steam_clean.csv`, and download it.
-2. Open your notebook in Google Colab and upload `steam_clean.csv` using the folder icon on the left.
-   Colab deletes uploaded files when the session ends, so re-upload it each new session.
-3. Load the data:
+1. Open `BUS392_Q1_Q4.ipynb` or `BUS392_Q2_Q3.ipynb` in Google Colab.
+2. Click **Runtime → Run all**. Each notebook loads `steam_clean.csv` straight from this repo, so nothing needs to be downloaded or uploaded:
    ```python
    import pandas as pd
-   gamesData = pd.read_csv("steam_clean.csv", parse_dates=["release_date"])
+   url = "https://raw.githubusercontent.com/joshbaron42/Steam-Games-392/main/steam_clean.csv"
+   gamesData = pd.read_csv(url, parse_dates=["release_date"])
    ```
    `parse_dates` turns `release_date` back into real dates, since CSV files store everything as text.
 
